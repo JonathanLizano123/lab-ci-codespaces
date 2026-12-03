@@ -1,0 +1,33 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar el código del repositorio
+        uses: actions/checkout@v4
+
+      - name: Mostrar información del sistema
+        run: |
+          echo "Pipeline ejecutándose en:"
+          uname -a
+
+      - name: Crear y verificar archivo de prueba
+        run: |
+          echo "Hola desde GitHub Actions" > prueba.txt
+          ls -l prueba.txt
+          cat prueba.txt
+
+      - name: Validar que exista README.md
+        run: |
+          if [ -f README.md ]; then
+            echo "README.md existe: validación correcta"
+          else
+            echo "ERROR: falta README.md"
+            exit 1
+          fi
